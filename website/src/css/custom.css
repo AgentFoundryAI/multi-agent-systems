@@ -1,0 +1,35 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #5b4ee8;
+  --ifm-color-primary-dark: #4435e3;
+  --ifm-color-primary-darker: #3929e0;
+  --ifm-color-primary-darkest: #281bbd;
+  --ifm-color-primary-light: #7267ed;
+  --ifm-color-primary-lighter: #7e74ef;
+  --ifm-color-primary-lightest: #a29bf4;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #a9a2ff;
+  --ifm-color-primary-dark: #8a81ff;
+  --ifm-color-primary-darker: #7b71ff;
+  --ifm-color-primary-darkest: #4c3fff;
+  --ifm-color-primary-light: #c8c3ff;
+  --ifm-color-primary-lighter: #d7d4ff;
+  --ifm-color-primary-lightest: #f6f5ff;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Keep blog authors in metadata and structured data without showing them in UI. */
+.blog-wrapper article header [class*='authorCol_'] {
+  display: none;
+}
