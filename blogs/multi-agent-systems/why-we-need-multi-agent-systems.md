@@ -1,6 +1,7 @@
 ---
 slug: multi-agent-systems/why-we-need-multi-agent-systems
-title: Why We Need Multi-Agent Systems
+title: "Part 1: Why We Need Multi-Agent Systems"
+sidebar_label: "01 — Why We Need Multi-Agent Systems"
 date: 2026-07-28
 description: What single-agent pain teaches us about specialization, coordination, and building reliable multi-agent systems.
 image: /img/why-one-ai-agent-is-not-enough-cover.png
@@ -10,6 +11,7 @@ tags: [multi-agent-systems, ai-agents, architecture]
 ---
 
 import MultiAgentSupervisorFlow from '@site/src/components/MultiAgentSupervisorFlow';
+import ArticleFeedback from '@site/src/components/ArticleFeedback';
 
 ![An overloaded single AI agent contrasted with a coordinated multi-agent system](/img/why-one-ai-agent-is-not-enough-cover.png)
 
@@ -487,3 +489,11 @@ The goal is not to maximize the number of agents. It is to match the architectur
 to the shape of the problem, make responsibility visible, and require evidence
 before declaring success. The question is no longer only, “How capable is this
 agent?” It is, “How should capable agents work together?”
+
+<ArticleFeedback articleTitle="Why We Need Multi-Agent Systems" />
+
+---
+
+**Continue the series:**
+
+[Part 2 — Core Building Blocks of a Multi-Agent System](/blog/multi-agent-systems/core-building-blocks)

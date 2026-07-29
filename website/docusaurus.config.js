@@ -50,6 +50,10 @@ const config = {
           path: '../blogs',
           routeBasePath: 'blog',
           showReadingTime: true,
+          sortPosts: 'ascending',
+          postsPerPage: 'ALL',
+          blogSidebarTitle: 'Series reading order',
+          blogSidebarCount: 'ALL',
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -74,10 +78,18 @@ const config = {
       colorMode: {
         respectPrefersColorScheme: true,
       },
+      blog: {
+        sidebar: {
+          groupByYear: false,
+        },
+      },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 2,
+      },
       navbar: {
         title: 'Multi-Agent Systems',
         items: [
-          {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/AgentFoundryAI/multi-agent-systems',
             label: 'GitHub',

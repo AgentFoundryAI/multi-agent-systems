@@ -27,6 +27,30 @@
   text-transform: uppercase;
 }
 
+.seriesList {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  max-width: 52rem;
+  padding-left: 1.5rem;
+}
+
+.seriesList li {
+  padding-left: 0.5rem;
+}
+
+.seriesList a {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.seriesList span {
+  color: var(--ifm-color-emphasis-700);
+  display: block;
+  margin-top: 0.25rem;
+}
+
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 2rem;
