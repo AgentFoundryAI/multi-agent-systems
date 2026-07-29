@@ -29,7 +29,178 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
+/* Give the compact navbar a recognizable MAS identity. */
+.navbar {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      var(--ifm-color-primary),
+      #8c72ff 45%,
+      transparent 80%
+    )
+    1;
+}
+
+.navbar__brand {
+  gap: 0.65rem;
+}
+
+.navbar__brand::before {
+  content: 'MAS';
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #5b4ee8, #8b6cff);
+  box-shadow: 0 6px 16px rgba(91, 78, 232, 0.28);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.navbar__title {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
 /* Keep blog authors in metadata and structured data without showing them in UI. */
 .blog-wrapper article header [class*='authorCol_'] {
   display: none;
+}
+
+/* Keep the series navigation compact, especially at larger browser zoom. */
+.blog-wrapper .container.margin-vert--lg {
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.blog-wrapper aside nav {
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 16px;
+  padding: 1rem;
+  background: var(--ifm-background-surface-color);
+}
+
+.blog-wrapper aside nav > div:first-child {
+  margin-bottom: 0.5rem !important;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.blog-wrapper aside nav li {
+  position: relative;
+  margin-top: 0.4rem !important;
+  line-height: 1.35;
+}
+
+.blog-wrapper aside nav ul {
+  margin-left: 0.45rem;
+  border-left: 2px solid var(--ifm-color-emphasis-300);
+  padding-left: 0.75rem;
+}
+
+.blog-wrapper aside nav li::before {
+  content: '';
+  position: absolute;
+  top: 0.85rem;
+  left: -0.98rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border: 2px solid var(--ifm-background-surface-color);
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-400);
+}
+
+.blog-wrapper aside nav li a {
+  border-left: 3px solid transparent;
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+  color: var(--ifm-font-color-base) !important;
+  transition: background 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.blog-wrapper aside nav li a:hover {
+  background: var(--ifm-color-emphasis-100);
+  transform: translateX(2px);
+}
+
+.blog-wrapper aside nav li a[aria-current='page'] {
+  border-left-color: var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  font-weight: 750;
+}
+
+.blog-wrapper aside nav li:has(a[aria-current='page'])::before {
+  background: var(--ifm-color-primary);
+}
+
+.blog-post-page article header h1 {
+  max-width: 56rem;
+  font-size: clamp(2.25rem, 4vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.blog-post-page .table-of-contents {
+  padding-left: 1.15rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.blog-post-page .table-of-contents::before {
+  content: 'On this page';
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--ifm-font-color-base);
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.blog-post-page .table-of-contents li {
+  margin: 0.45rem 0;
+}
+
+.blog-post-page .table-of-contents__link {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.blog-post-page .table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 700;
+}
+
+html[data-theme='light']
+  .blog-wrapper
+  aside
+  nav
+  li
+  a[aria-current='page'] {
+  color: #1c1e21 !important;
+}
+
+html[data-theme='dark']
+  .blog-wrapper
+  aside
+  nav
+  li
+  a[aria-current='page'] {
+  color: #f5f6f7 !important;
+}
+
+@media (max-width: 996px) {
+  .blog-wrapper aside.col.col--3 {
+    display: none;
+  }
+
+  .blog-wrapper main.col.col--7 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-left: 0;
+  }
 }

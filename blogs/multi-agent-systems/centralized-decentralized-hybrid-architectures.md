@@ -18,13 +18,17 @@ and
 if you are new to the series.
 
 Part 2 introduced the components that allow agents to perceive, reason, act,
-remember, and communicate. The next question is:
+remember, and communicate. But capable agents can still form a poor system.
+If every small decision waits for one supervisor, work slows down. If every
+agent acts independently, decisions may conflict.
+
+The design question is:
 
 > How should those agents be organized?
 
 That organizational blueprint is the **architecture** of a multi-agent system.
-It determines where decisions are made, how tasks are assigned, and what
-happens when an agent fails.
+It determines where decision-making authority lives, how tasks and information
+move, and what happens when an agent or coordinator fails.
 
 {/* truncate */}
 
@@ -34,24 +38,40 @@ These two terms are related, but they answer different questions.
 
 ```text
 ARCHITECTURE                         DESIGN PATTERN
-How is control organized?            How do agents collaborate?
+Where are decisions made?            How do agents collaborate?
 
 Centralized                          Manager–worker
 Decentralized                        Peer-to-peer or swarm
 Hybrid                               Federated teams
 ```
 
-- **Architecture** defines where control and decision-making live.
+- **Architecture** defines where decision-making authority lives.
 - **Design pattern** defines the repeatable interaction used inside that
   structure.
 
-Think of a restaurant. Its architecture determines whether the head chef makes
-every decision, each cooking station works independently, or both approaches
-are combined. Its working patterns describe how orders are assigned, handed
-off, checked, and completed.
+Here, **control** does not mean that one agent controls everything. It means:
 
-This article focuses on the three main architectures. The next article will
-examine design patterns in detail.
+- who can assign or accept a task;
+- who can make a decision without asking permission;
+- who resolves conflicts between agents; and
+- who is accountable for the final result.
+
+We will use the **same restaurant kitchen** for all three architectures. The
+customer order, kitchen stations, and workers stay the same. Only the location
+of decision-making changes:
+
+- in a centralized kitchen, the head chef directs every station;
+- in a decentralized kitchen, station chefs coordinate directly; and
+- in a hybrid kitchen, the head chef sets priorities while stations control
+  routine execution.
+
+Keeping the situation unchanged makes the comparison fair. Its working
+patterns then describe how orders are assigned, handed off, checked, and
+completed inside that architecture.
+
+The pattern examples above are common pairings, not fixed rules. A
+manager–worker pattern, for example, can exist inside one team in a larger
+hybrid system.
 
 ## The three architectures at a glance
 
@@ -67,8 +87,8 @@ One decision center       Local decisions          Global direction
                                                    + local autonomy
 ```
 
-No architecture is always best. Each one moves complexity to a different part
-of the system.
+No architecture is always best. Each one places coordination cost, failure
+risk, and decision speed in a different part of the system.
 
 ## 1. Centralized architecture
 
@@ -100,20 +120,26 @@ Agent observations
 4. It sends instructions to each agent.
 5. Agents execute the instructions and report the new state.
 
-### Easy analogy: a head chef
+### Restaurant analogy: the head chef directs every station
 
-In a tightly managed restaurant kitchen, the head chef reads every order,
-assigns dishes to each cook, controls timing, and approves each plate. The cooks
-focus on execution.
+An order contains a grilled dish, a salad, and a dessert. The head chef reads
+the complete order, assigns each item to the correct station, decides the
+timing, and approves the plate. The grill, pantry, and pastry chefs mainly
+execute those instructions.
 
-This gives the kitchen one clear plan. But if the head chef becomes overloaded
-or unavailable, the whole kitchen slows down.
+This gives the kitchen one clear plan and prevents stations from working at
+cross-purposes. But every important update—such as an unavailable ingredient or
+a delayed dish—must return to the head chef. If the head chef becomes overloaded
+or unavailable, the entire order slows down.
 
 ### What pain it solves
 
 Centralization is useful when independent agents might otherwise conflict. A
 single controller can prevent two agents from claiming the same task, enforce
 one policy, and optimize the complete workflow.
+
+**The trade-off:** coordination becomes simpler, but the controller carries
+more load and more failure risk.
 
 ### Strengths
 
@@ -125,7 +151,8 @@ one policy, and optimize the complete workflow.
 
 ### Limitations
 
-- **Single point of failure:** if the controller stops, the system may stop.
+- **Single point of failure:** if the controller stops, dependent work may
+  stop.
 - **Bottleneck:** every decision waits for the same controller.
 - **Limited scalability:** controller load grows as agents and messages grow.
 - **Reduced autonomy:** local agents cannot respond quickly without approval.
@@ -187,15 +214,17 @@ Each agent observes, decides, communicates, and acts locally.
 4. Each agent performs its work without waiting for a central instruction.
 5. The cycle repeats as the environment changes.
 
-### Easy analogy: independent food stalls
+### Restaurant analogy: kitchen stations coordinate directly
 
-Imagine a food market with several independent stalls. Each stall manages its
-own queue, ingredients, prices, and preparation. Stalls may refer customers to
-one another, but no single manager controls every decision.
+Now remove the head chef from the same kitchen. The grill, pantry, and pastry
+chefs read the shared order ticket and manage their own work. They tell one
+another when their items will be ready so the full order can reach the table
+together.
 
-One closed stall does not stop the whole market. However, customers may receive
-inconsistent information, and coordinating one order across several stalls is
-harder.
+If the pastry station is delayed, the other stations can continue preparing
+their dishes. But no one has a complete view unless the stations keep their
+updates accurate. Two stations may interpret priority differently, and the meal
+may reach the table at different times.
 
 ### What pain it solves
 
@@ -203,10 +232,13 @@ Decentralization removes the central bottleneck. Agents can respond near the
 data or event, continue when another agent fails, and scale without sending
 every decision through one place.
 
+**The trade-off:** local action becomes faster and more resilient, but global
+agreement becomes harder.
+
 ### Strengths
 
 - Local decisions can be fast.
-- One agent's failure does not stop the entire system.
+- Independent work can continue when one agent fails.
 - New agents can often be added without expanding one central controller.
 - It fits geographically or organizationally distributed environments.
 - Agents can adapt independently to local conditions.
@@ -279,21 +311,25 @@ specialized agents make routine local decisions and communicate directly.
 6. The supervisor resolves conflicts, combines the work, and delivers the final
    result.
 
-### Easy analogy: a modern restaurant
+### Restaurant analogy: direction from the head chef, autonomy at each station
 
-A restaurant manager sets service priorities, handles important conflicts, and
-monitors the whole dining room. The waiter, chef, and cashier do not ask the
-manager for permission before every routine action. They coordinate directly
-and escalate only when necessary.
+In the same kitchen, the head chef reads the complete order, sets its priority,
+and confirms the final plate. The grill, pantry, and pastry chefs decide how to
+prepare their items, manage routine timing, and coordinate directly with one
+another.
 
-The manager preserves the global view without becoming the decision-maker for
-every plate, bill, and table.
+If an ingredient is missing or two priority orders conflict, the stations
+escalate to the head chef. The head chef preserves the global view without
+deciding every cooking step.
 
 ### What pain it solves
 
 Hybrid architecture addresses the two extremes: the bottleneck of full
 centralization and the coordination difficulty of full decentralization. It
 keeps important controls centralized while allowing local work to move quickly.
+
+**The trade-off:** it balances global direction and local speed, but only when
+the boundary between supervisor decisions and agent decisions is clear.
 
 ### Strengths
 
@@ -350,40 +386,87 @@ control, speed, and specialization.
 - the system must scale without losing oversight; and
 - one consistent, reviewed outcome must be returned.
 
+## The same request under all three architectures
+
+Suppose a customer asks:
+
+> “My payment succeeded, but my order has not shipped. What happened?”
+
+The request is identical. The location of decision-making changes:
+
+```text
+CENTRALIZED
+Customer ──▶ Coordinator ──▶ Payment agent
+                       └───▶ Shipping agent
+Coordinator decides every next step and returns the answer.
+
+DECENTRALIZED
+Customer ──▶ Available agent ◀──▶ Payment agent
+                              ◀──▶ Shipping agent
+Agents exchange ownership and decide locally who will respond.
+
+HYBRID
+Customer ──▶ Supervisor ──┬──▶ Payment agent
+                          └──▶ Shipping agent
+Specialists investigate directly; supervisor verifies one final answer.
+```
+
+This comparison exposes the real choice:
+
+- centralized asks, **“What should the controller decide?”**
+- decentralized asks, **“What can each agent decide safely?”**
+- hybrid asks, **“Which decisions need global authority, and which should stay
+  local?”**
+
 ## Side-by-side comparison
 
 | Question | Centralized | Decentralized | Hybrid |
 |---|---|---|---|
-| Who controls the system? | One controller | Autonomous peers | Supervisor plus autonomous agents |
+| Who has decision authority? | One controller | Autonomous peers | Supervisor plus autonomous agents |
 | Where are decisions made? | At the center | Locally | Global at center, local at agents |
 | Global visibility | Strong | Limited or delayed | Strong for important state |
 | Local response speed | Usually slower | Fast | Fast for delegated decisions |
-| Single point of failure | High risk | Low | Reduced, but supervisor still matters |
+| Central failure risk | High | None at the center | Reduced, but supervisor still matters |
 | Coordination complexity | Low | High | Moderate |
 | Scaling | Controller can bottleneck | Agents scale independently | Agents scale; supervisor stays focused |
 | Debugging | Usually easiest | Hardest | Requires end-to-end tracing |
 | Best fit | Controlled workflows | Distributed dynamic systems | Complex coordinated workflows |
 
-## A simple selection flow
+## A practical selection flow
 
 ```text
-Does one authority need to approve or optimize most decisions?
-                         │
-                 ┌───────┴───────┐
-                yes              no
-                 │                │
-        Is the workload small?   Must agents act locally
-             │                   during disconnection
-         ┌───┴───┐               or partial failure?
-        yes      no                  │
-         │        │              ┌───┴───┐
- CENTRALIZED    HYBRID           yes      no
-                                  │        │
-                          DECENTRALIZED  Could use
-                                         HYBRID
+Must one authority approve most decisions?
+                │
+          ┌─────┴─────┐
+         yes          no
+          │            │
+Can that authority   Must agents act during
+handle the load?     delay or partial failure?
+     │                     │
+ ┌───┴───┐             ┌───┴───┐
+yes      no            yes      no
+ │        │             │        │
+CENTRAL  HYBRID    DECENTRAL   Start simple;
+                       │       central may fit
+                       ▼
+             Need one verified result?
+                  │          │
+                 yes         no
+                  │           │
+                HYBRID   DECENTRALIZED
 ```
 
-Use this as a starting point, not an automatic rule. Also consider:
+Use this as a starting point, not an automatic rule. Before choosing, write down
+the decisions your system must make and classify each one:
+
+| Decision type | Best location |
+|---|---|
+| Global policy, final approval, conflict resolution | Controller or supervisor |
+| Domain-specific reasoning | Specialist agent |
+| Fast response to local conditions | Local agent |
+| Cross-agent consistency check | Supervisor or reviewer |
+
+Also consider:
 
 - the cost of a wrong local decision;
 - how quickly the environment changes;
@@ -394,7 +477,7 @@ Use this as a starting point, not an automatic rule. Also consider:
 
 ## Final thought
 
-Architecture is the system's decision map.
+Architecture is the system's **decision map**.
 
 ```text
 Centralized   → clarity and control, but one bottleneck

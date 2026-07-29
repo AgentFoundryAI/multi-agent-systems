@@ -83,10 +83,13 @@ const config = {
           groupByYear: false,
         },
       },
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 2,
+      },
       navbar: {
         title: 'Multi-Agent Systems',
         items: [
-          {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/AgentFoundryAI/multi-agent-systems',
             label: 'GitHub',
