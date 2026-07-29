@@ -5,7 +5,8 @@ The source repository for the Multi-Agent Systems blog.
 ## Website
 
 - Published site: [https://agentfoundryai.github.io/multi-agent-systems/](https://agentfoundryai.github.io/multi-agent-systems/)
-- Article: [Why We Need Multi-Agent Systems](https://agentfoundryai.github.io/multi-agent-systems/blog/multi-agent-systems/why-we-need-multi-agent-systems)
+- Part 1: [Why We Need Multi-Agent Systems](https://agentfoundryai.github.io/multi-agent-systems/blog/multi-agent-systems/why-we-need-multi-agent-systems)
+- Part 2: [Core Building Blocks of a Multi-Agent System](https://agentfoundryai.github.io/multi-agent-systems/blog/multi-agent-systems/core-building-blocks)
 - Local preview: [http://localhost:3000/multi-agent-systems/](http://localhost:3000/multi-agent-systems/)
 - Local article: [http://localhost:3000/multi-agent-systems/blog/multi-agent-systems/why-we-need-multi-agent-systems](http://localhost:3000/multi-agent-systems/blog/multi-agent-systems/why-we-need-multi-agent-systems)
 
