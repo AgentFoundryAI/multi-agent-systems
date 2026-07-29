@@ -33,15 +33,26 @@ export default function Home() {
       <HomepageHeader />
       <main className={styles.intro}>
         <div className="container">
-          <p className={styles.eyebrow}>Latest article</p>
-          <Heading as="h2">Why We Need Multi-Agent Systems</Heading>
+          <p className={styles.eyebrow}>Start here</p>
+          <Heading as="h2">Multi-Agent Systems Series</Heading>
           <p>
-            Learn why complex AI workflows benefit from focused agents with
-            explicit ownership, shared state, and independent verification.
+            Read the series in order. Each article builds on the ideas introduced
+            in the previous one.
           </p>
-          <Link to="/blog/multi-agent-systems/why-we-need-multi-agent-systems">
-            Read the article →
-          </Link>
+          <ol className={styles.seriesList}>
+            <li>
+              <Link to="/blog/multi-agent-systems/why-we-need-multi-agent-systems">
+                <strong>Part 1:</strong> Why We Need Multi-Agent Systems
+              </Link>
+              <span>Start with the problems that make multiple agents useful.</span>
+            </li>
+            <li>
+              <Link to="/blog/multi-agent-systems/core-building-blocks">
+                <strong>Part 2:</strong> Core Building Blocks of a Multi-Agent System
+              </Link>
+              <span>Learn what each component does and which pain it solves.</span>
+            </li>
+          </ol>
         </div>
       </main>
     </Layout>

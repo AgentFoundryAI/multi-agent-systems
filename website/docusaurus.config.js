@@ -50,6 +50,10 @@ const config = {
           path: '../blogs',
           routeBasePath: 'blog',
           showReadingTime: true,
+          sortPosts: 'ascending',
+          postsPerPage: 'ALL',
+          blogSidebarTitle: 'Series reading order',
+          blogSidebarCount: 'ALL',
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
@@ -73,6 +77,11 @@ const config = {
     ({
       colorMode: {
         respectPrefersColorScheme: true,
+      },
+      blog: {
+        sidebar: {
+          groupByYear: false,
+        },
       },
       navbar: {
         title: 'Multi-Agent Systems',
