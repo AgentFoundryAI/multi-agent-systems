@@ -52,6 +52,12 @@ export default function Home() {
               </Link>
               <span>Learn what each component does and which pain it solves.</span>
             </li>
+            <li>
+              <Link to="/blog/multi-agent-systems/centralized-decentralized-hybrid-architectures">
+                <strong>Part 3:</strong> Centralized, Decentralized, and Hybrid MAS Architectures
+              </Link>
+              <span>Compare where control lives and choose the right structure.</span>
+            </li>
           </ol>
         </div>
       </main>

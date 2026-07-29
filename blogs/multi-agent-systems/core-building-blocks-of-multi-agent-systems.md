@@ -9,6 +9,8 @@ authors:
 tags: [multi-agent-systems, ai-agents, architecture]
 ---
 
+import ArticleFeedback from '@site/src/components/ArticleFeedback';
+
 This is **Part 2** of the Multi-Agent Systems series. If you are new to the
 series, begin with
 [Part 1 — Why We Need Multi-Agent Systems](/blog/multi-agent-systems/why-we-need-multi-agent-systems).
@@ -372,8 +374,12 @@ In the next article, we will build on these components and examine how agents
 can be organized using **centralized, decentralized, and hybrid
 architectures**—and when each structure is the right choice.
 
+<ArticleFeedback articleTitle="Core Building Blocks of a Multi-Agent System" />
+
 ---
 
 **Series navigation:**
 
 ← [Part 1 — Why We Need Multi-Agent Systems](/blog/multi-agent-systems/why-we-need-multi-agent-systems)
+
+→ [Part 3 — Centralized, Decentralized, and Hybrid MAS Architectures](/blog/multi-agent-systems/centralized-decentralized-hybrid-architectures)
