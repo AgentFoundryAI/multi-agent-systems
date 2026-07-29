@@ -33,3 +33,9 @@ npm start
 ```
 
 Pushing to `main` triggers the GitHub Pages deployment workflow.
+
+## Contributing
+
+Changes must be made on a branch and merged through a reviewed pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the validation, preview, review, and
+publishing workflow.
